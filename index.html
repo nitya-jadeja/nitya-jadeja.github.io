@@ -279,6 +279,21 @@
         width: 4px;
         height: auto;
       }
+      /* A tall phone video, used on the piano page */
+      .tallvid {
+        width: min(100%, 340px);
+        aspect-ratio: 9/16;
+        margin-inline: auto;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #1b1140 url(assets/piano.webp) center/cover;
+      }
+      .tallvid iframe {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
       /* VIDEO TILES */
       .vids {
         display: grid;
@@ -3571,15 +3586,22 @@
         </div>
         <div class="band">
           <div class="in split">
-            <img
-              class="round"
-              src="assets/piano.webp"
-              width="560"
-              height="420"
-              loading="lazy"
-              decoding="async"
-              alt="A finger pressing one of eleven buttons on a breadboard"
-            />
+            <!-- Piano video: plays from Google Drive. To swap it, change the long id in the link. -->
+            <div class="stack">
+              <div class="tallvid">
+                <iframe
+                  src="https://drive.google.com/file/d/1etTyoInXugvrHxnCNv8fyhSqatc4vjlV/preview"
+                  title="Video of Nitya playing the Mario theme on the breadboard piano"
+                  loading="lazy"
+                  allow="autoplay; fullscreen"
+                  allowfullscreen
+                ></iframe>
+              </div>
+              <p class="small" style="text-align: center">
+                Not playing?
+                <a href="https://drive.google.com/file/d/1etTyoInXugvrHxnCNv8fyhSqatc4vjlV/view" target="_blank" rel="noopener">Watch it on Google Drive</a>
+              </p>
+            </div>
             <div>
               <h2>How we built it</h2>
               <ol class="steps v">
